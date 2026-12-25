@@ -222,6 +222,7 @@ Definição declarativa na DSL (camada + `animacoes[]` com `inicio/duracao/easin
 - **Duas formas, papéis distintos**: (a) **procedural de interface** no compositor — desenhado em grade lógica e ampliado `NEAREST` (pixelado), com boca por energia do áudio (5 níveis) e piscada periódica; (b) **poses PNG do legado** (12 arquivos + referência + uploads da UI em volume persistente), usadas pelo renderer legado — nestas, boca/blink **não** funcionam (são imagens fixas).
 - **Presença**: regra contextual do plano (`abertura/presente/mini/interagindo/ausente:<motivo>`), abertura/encerramento como desenho do plano (não checagem automática), presença ≥50% como regra sem medição proporcional em código; ausência sem motivo é rejeitada na validação do plano.
 - **Posicionamento**: âncoras por zona de safe zone (inferior esquerda/direita recuadas pelo raio e fora da coluna de botões), tamanho ≈22% da altura do quadro × escala do plano.
+- **Fonte oficial (correção QA-AVATAR-001)**: a pose **configurada na UI** é a fonte primária — o compositor resolve persistente (volume) > embutida > referência neutra via marketing_poses.caminho_imagem e pixeliza o arquivo real; só na ausência de PNG a aparência configurada no banco (vatar_pele/cabelo/roupa/fundo/estilo/oculos via _avatar_config injetada pelo orquestrador) desenha o procedural. Causa raiz anterior: _desenhar_avatar usava cores/estilo hardcoded e nunca lia poses nem a configuração — e o legado também ignorava a aparência quando a referência PNG existia. Prova visual: implementation/evidence/avatar-config/ (pose magenta de teste no volume de staging aparece no vídeo; arquivo removido após a prova). Limitação mantida: poses PNG não têm boca redesenhável (bob vertical sutil); lip-sync real só no procedural configurado.
 - **Sincronização labial**: trilha RMS por quadro do WAV da narração (`_nivel_boca_trilha` no orquestrador; `_niveis_boca` no legado). Sem TTS, o orquestrador sintetiza a boca a partir dos segmentos planejados — movimento no ritmo da legenda, não da voz real (limitação declarada nos renders silenciosos).
 
 ### 7.2 Legendas
@@ -483,3 +484,5 @@ Promover o compositor a padrão, habilitar geração paga, trocar renderer/fonte
 ---
 
 *Consolidação gerada a partir de 43 documentos do projeto em `docs/marketing/video-engine/` (+ `art-direction-v2/` e `implementation/`), relatórios de QA relacionados ao motor em `docs/qa/reports/`, `docs/qa/CHANGELOG_QA.md`, `docs/qa/PENDING.md`, código atual e evidências arquivadas. Divergências de método (contagens de quadros, hashes, renders substituídos) estão registradas nas seções 10–12.*
+
+.
